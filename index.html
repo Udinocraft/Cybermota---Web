@@ -510,26 +510,27 @@
           <label for="f-empresa">Empresa <span class="opcional">(opcional)</span></label>
           <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="100">
         </div>
-        <div class="campo">
+        <div class="campo campo-largo">
           <label for="f-email">E-mail</label>
           <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="d-email e-email">
           <p class="dica" id="d-email">Ex.: voce@empresa.com.br</p>
           <p class="erro-campo" id="e-email" aria-live="polite"></p>
         </div>
-        <div class="campo">
-          <label for="f-servico">Serviço desejado</label>
-          <select id="f-servico" name="servico" required aria-describedby="e-servico">
-            <option value="">Escolha um serviço</option>
-            <option>Site institucional</option>
-            <option>Landing page</option>
-            <option>Sistema web</option>
-            <option>Desenvolvimento de software</option>
-            <option>Análise de segurança de aplicações</option>
-            <option>Consultoria e soluções tecnológicas</option>
-            <option>Ainda não sei, quero ajuda para decidir</option>
-          </select>
+        <!-- botões de opção no lugar de <select>: a lista suspensa nativa treme e não
+             aceita clique em alguns sistemas (Firefox no Linux com escala de fonte) -->
+        <fieldset class="grupo campo-largo" id="g-servico" role="radiogroup" aria-describedby="e-servico">
+          <legend>Serviço desejado</legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="servico" value="Site institucional" required><span>Site institucional</span></label>
+            <label class="opcao"><input type="radio" name="servico" value="Landing page" required><span>Landing page</span></label>
+            <label class="opcao"><input type="radio" name="servico" value="Sistema web" required><span>Sistema web</span></label>
+            <label class="opcao"><input type="radio" name="servico" value="Desenvolvimento de software" required><span>Desenvolvimento de software</span></label>
+            <label class="opcao"><input type="radio" name="servico" value="Análise de segurança de aplicações" required><span>Análise de segurança de aplicações</span></label>
+            <label class="opcao"><input type="radio" name="servico" value="Consultoria e soluções tecnológicas" required><span>Consultoria e soluções tecnológicas</span></label>
+            <label class="opcao"><input type="radio" name="servico" value="Ainda não sei, quero ajuda para decidir" required><span>Ainda não sei, quero ajuda para decidir</span></label>
+          </div>
           <p class="erro-campo" id="e-servico" aria-live="polite"></p>
-        </div>
+        </fieldset>
         <div class="campo campo-largo">
           <label for="f-descricao">Descrição do projeto</label>
           <textarea id="f-descricao" name="descricao" required minlength="20" maxlength="3000" aria-describedby="d-descricao e-descricao"></textarea>
