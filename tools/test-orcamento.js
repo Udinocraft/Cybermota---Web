@@ -35,7 +35,11 @@ function chamar({ metodo = 'POST', corpo = VALIDO, tipo = 'application/json', or
     const res = {
       statusCode: 0, headers: {},
       setHeader(k, v) { this.headers[k.toLowerCase()] = v; },
-      end(b) { resolve({ status: this.statusCode, headers: this.headers, corpo: JSON.parse(b) }); },
+      end(b) {
+        let corpo;
+        try { corpo = JSON.parse(b); } catch (e) { corpo = String(b); }
+        resolve({ status: this.statusCode, headers: this.headers, corpo });
+      },
     };
     orcamento(req, res);
   });
@@ -144,4 +148,73 @@ test('o formulário usa opções clicáveis (sem lista suspensa) iguais às acei
   assert.ok(!/<select\b/i.test(form), 'o formulário não deve ter <select>');
   const valores = [...form.matchAll(/<input[^>]*name="servico"[^>]*value="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(valores, [...SERVICOS]);
+});
+
+test('CSS, JS e código são sempre conferidos com o servidor e as páginas pedem a mesma versão', () => {
+  // Cache longo sem versão no endereço deixou navegadores com o site.js antigo
+  // junto com o HTML novo: o JavaScript quebrava e o formulário era enviado "cru".
+  const raiz = path.join(__dirname, '..');
+  const config = JSON.parse(fs.readFileSync(path.join(raiz, 'vercel.json'), 'utf8'));
+  const cacheDe = (url) => {
+    let valor = null;
+    for (const regra of config.headers) {
+      if (!new RegExp('^' + regra.source + '$').test(url)) continue;
+      const h = regra.headers.find((x) => x.key.toLowerCase() === 'cache-control');
+      if (h) valor = h.value; // a última regra que combina vence, como na Vercel
+    }
+    return valor;
+  };
+  for (const url of ['/assets/js/site.js', '/assets/css/site.css', '/assets/code/cracklab.json']) {
+    const valor = cacheDe(url) || 'public, max-age=0, must-revalidate'; // padrão da Vercel
+    assert.match(valor, /max-age=0\b/, `${url} não pode ficar em cache sem conferir: ${valor}`);
+    assert.match(valor, /must-revalidate/, `${url} precisa de must-revalidate: ${valor}`);
+  }
+  const versoes = new Set();
+  for (const pagina of ['index.html', 'politica-de-privacidade.html', '404.html', 'api/orcamento.js']) {
+    const html = fs.readFileSync(path.join(raiz, pagina), 'utf8');
+    for (const m of html.matchAll(/(?:href|src)="\/assets\/(?:css\/site\.css|js\/site\.js)(\?v=[\w.-]+)?"/g)) {
+      assert.ok(m[1], `${pagina} pede ${m[0]} sem versão`);
+      versoes.add(m[1]);
+    }
+  }
+  assert.equal(versoes.size, 1, 'todas as páginas devem pedir a mesma versão: ' + [...versoes].join(', '));
+});
+
+test('envio sem JavaScript recebe uma página do site com o pedido pronto para mandar por e-mail', async () => {
+  const campos = {
+    nome: 'Maria "><script>alert(1)</script>',
+    empresa: 'Loja da Maria',
+    email: 'maria@exemplo.com.br',
+    servico: 'Sistema web',
+    descricao: 'Preciso de um sistema web para controlar o estoque & as vendas.',
+    site: '',
+  };
+  await comFetchFalso(200, async (chamadas) => {
+    // como o navegador envia o formulário quando o JavaScript não roda
+    const r = await chamar({ corpo: new URLSearchParams(campos).toString(), tipo: 'application/x-www-form-urlencoded' });
+    assert.equal(r.status, 415);
+    assert.match(r.headers['content-type'], /^text\/html/);
+    assert.ok(r.corpo.includes('<!DOCTYPE html>'));
+    assert.ok(r.corpo.includes('href="/#contato"'), 'leva de volta ao formulário');
+    const mailto = (r.corpo.match(/href="(mailto:[^"]+)"/) || [])[1];
+    assert.ok(mailto, 'tem o link de e-mail');
+    const url = mailto.replace(/&amp;/g, '&');
+    assert.ok(url.startsWith('mailto:cybermota14@gmail.com?subject='));
+    const corpoEmail = decodeURIComponent(url.split('&body=')[1]);
+    assert.ok(corpoEmail.includes('E-mail: maria@exemplo.com.br'));
+    assert.ok(corpoEmail.includes('estoque & as vendas'));
+    assert.ok(!r.corpo.includes('<script>alert'), 'o que a pessoa digitou não vira HTML');
+    assert.equal(chamadas.length, 0, 'nada é enviado sem o JavaScript');
+  });
+  // na Vercel o corpo do formulário já chega convertido em objeto
+  const req = Readable.from([]);
+  req.method = 'POST';
+  req.headers = { 'content-type': 'application/x-www-form-urlencoded', host: 'cybermota-site.vercel.app' };
+  req.body = { ...campos };
+  const r2 = await new Promise((resolve) => {
+    const res = { statusCode: 0, headers: {}, setHeader(k, v) { this.headers[k.toLowerCase()] = v; }, end(b) { resolve({ status: this.statusCode, corpo: String(b) }); } };
+    orcamento(req, res);
+  });
+  assert.equal(r2.status, 415);
+  assert.ok(decodeURIComponent(r2.corpo.replace(/&amp;/g, '&')).includes('Serviço: Sistema web'));
 });
