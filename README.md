@@ -1,12 +1,12 @@
-# Cybermota — Website Oficial
+# CyberMota — Website oficial
 
 <p align="center">
-  <img src="assets/cybermota-home.png" alt="Página inicial do site Cybermota" width="850">
+  <img src="assets/readme/cybermota-home.webp" alt="Página inicial do site CyberMota, com o emblema triangular e os ramos de louro" width="850">
 </p>
 
 <p align="center">
-  <strong>Website oficial do Cybermota</strong><br>
-  Desenvolvimento web, projetos de tecnologia e apresentação de serviços.
+  <strong>CyberMota — Security and Development</strong><br>
+  Desenvolvimento web, software e soluções digitais com foco em qualidade, desempenho e segurança.
 </p>
 
 <p align="center">
@@ -17,112 +17,129 @@
 
 ## Sobre o projeto
 
-O Cybermota Website é o site institucional e comercial do Cybermota. Seu objetivo é apresentar a identidade da marca, divulgar serviços de criação de sites e reunir projetos próprios em um único espaço.
+Site institucional e comercial da CyberMota. Apresenta os serviços, o portfólio, o processo de trabalho, a forma de cálculo do preço e um formulário de orçamento que envia os pedidos por e-mail.
 
-O site funciona como uma vitrine digital: visitantes podem conhecer a proposta do Cybermota, explorar projetos desenvolvidos e encontrar os canais de contato para solicitar informações ou um orçamento.
+## Seções
 
-## Objetivos
+1. **Início** — título, chamadas para o portfólio e para o orçamento, e o emblema com a animação dos ramos de louro.
+2. **Serviços** — sites institucionais, landing pages, sistemas web, desenvolvimento de software, análise de segurança de aplicações e consultoria.
+3. **Portfólio** — projetos próprios (CrackLab, Simulador Linux), experimentais (WebAtlas) e um espaço para projetos de clientes. Os projetos próprios têm um visualizador de código embutido.
+4. **Como funciona** — as seis etapas, do primeiro contato à publicação e manutenção.
+5. **Segurança e confiabilidade** — as práticas adotadas e como o próprio site as aplica.
+6. **Por que a CyberMota** — diferenciais e o vídeo de apresentação.
+7. **Perguntas frequentes** — inclui a fórmula de preço `P = (H × V) + R + M` e o vídeo que a explica.
+8. **Solicite um orçamento** — formulário com validação e proteção contra spam, e-mail, Instagram e WhatsApp.
+9. **Rodapé** — marca, navegação, contato, redes sociais, política de privacidade e direitos autorais.
 
-- Apresentar a marca Cybermota e sua identidade visual.
-- Divulgar serviços de criação e desenvolvimento de sites.
-- Exibir projetos próprios como demonstração de habilidades técnicas.
-- Facilitar o contato de potenciais clientes.
-- Construir uma presença profissional na web.
+Também há `politica-de-privacidade.html` (LGPD) e `404.html`.
+
+<p align="center">
+  <img src="assets/readme/portfolio.webp" alt="Seção de portfólio com os projetos CrackLab e Simulador Linux" width="850">
+</p>
 
 ## Identidade visual
 
-A interface utiliza uma estética escura e minimalista, com contraste entre preto, branco, amarelo e verde.
+| Cor | Hex | Uso |
+|---|---|---|
+| Preto | `#000000` | fundo principal (o mesmo preto do logotipo) |
+| Amarelo | `#FDD906` | destaques, botões principais, foco do teclado |
+| Verde | `#45AE24` / `#6FCB4A` | tecnologia e segurança (o tom claro é usado em texto pequeno, por contraste) |
+| Branco | `#FEFEFE` | títulos e textos de contraste |
 
-- **Preto:** base visual e fundo da interface.
-- **Branco:** textos principais e legibilidade.
-- **Amarelo:** destaque da marca e chamadas para ação.
-- **Verde:** detalhes associados à tecnologia e aos projetos.
+- **Logo principal** (emblema triangular com o jacaré, o globo e os ramos de louro): início do site, rodapé, imagem de compartilhamento.
+- **Logo secundário** (jacaré no círculo): navegação, favicon, ícones do celular e marca-d'água dos vídeos.
+- **Tipografia:** Saira (títulos, larga e pesada como o letreiro do emblema) e IBM Plex Sans (textos). As duas são hospedadas no próprio site, em `assets/fonts/`, sob a licença SIL Open Font License.
 
-O mascote jacaré do Cybermota reforça a personalidade da marca e aparece como elemento visual de reconhecimento. A identidade combina uma apresentação comercial direta com referências visuais ao universo de tecnologia e cibersegurança.
+Os arquivos oficiais dos logotipos ficam em `brand/` e não são alterados.
 
-## Seções do site
+### Animação dos ramos de louro
 
-### Início
+Ao abrir o site, o emblema surge, os ramos se formam embaixo e as folhas nascem uma a uma, de baixo para cima, nos dois lados. A animação roda uma vez e o emblema fica estático. Com "reduzir movimento" ativado no sistema, o emblema já aparece completo, sem animação.
 
-Logo animado, o nome Cybermota, a proposta de criação de sites sob medida e atalhos para conhecer os projetos ou pedir um orçamento.
+Como ela é feita, sem redesenhar o logo:
 
-### Apresentação
-
-Vídeo de apresentação do Cybermota.
-
-### Serviços
-
-Sites institucionais, landing pages, sistemas web, layouts responsivos, boas práticas de SEO e suporte. O escopo de cada trabalho é definido de acordo com as necessidades do cliente.
-
-### Processo
-
-As quatro etapas de um projeto: conversa e briefing, layout e identidade, desenvolvimento, entrega e suporte.
-
-### Projetos em destaque
-
-Projetos próprios que demonstram experiência prática de programação e tecnologia. Cada projeto tem um visualizador de código embutido, que mostra os arquivos do repositório sem sair do site.
-
-#### Simulador Linux
-
-Projeto educacional em Python e Tkinter que simula um sistema operacional Linux com interface gráfica: login, área de trabalho, terminal, rede, pastas, arquivos, navegador, relógio e calendário.
-
-- Python 3 e Tkinter (só biblioteca padrão)
-- Programação orientada a objetos
-- Threads e `Canvas`
-- Arquitetura modular
-
-<p align="center">
-  <img src="assets/projects-section.png" alt="Seção de projetos em destaque com o Simulador Linux" width="850">
-</p>
-
-#### CrackLab
-
-Jogo educativo de cibersegurança com back-end em C e interface web. Em cada partida o jogador escolhe um lado, **Vítima** ou **Invasor**, e joga quatro modos: força bruta, SQL injection, DoS e engenharia social. Todo ataque é simulado.
-
-- **Jogar online:** https://cracklab-two.vercel.app/
-- **Repositório:** https://github.com/Udinocraft/CrackLab
-
-Destaques apresentados no site:
-
-- C11, com servidor HTTP próprio (sockets POSIX e threads) e API JSON
-- Senhas guardadas com Argon2id e salt aleatório, comparadas com SHA-256
-- Interface em HTML, CSS e JavaScript, em 16 idiomas (com árabe da direita para a esquerda)
-- CMake e Docker
-- Publicado com a interface na Vercel e o servidor em C no Render
-- Evolução da versão 2.1 (terminal) para a 3.0 (web)
-
-<p align="center">
-  <img src="assets/cracklab-project.png" alt="Cartão do projeto CrackLab no site Cybermota" width="850">
-</p>
-
-### Contato
-
-Links para GitHub, YouTube, Instagram e e-mail, para visitantes iniciarem uma conversa sobre possíveis projetos.
+1. `tools/build_brand.py` encontra cada folha no emblema oficial (as áreas brancas do louro, separadas das letras "CYBER") e a vetoriza com o potrace a partir dos próprios pixels do logo.
+2. O script gera uma imagem-base do emblema sem o louro (`assets/brand/emblema-base-*.webp`).
+3. No `index.html`, o SVG das folhas fica por trás da imagem-base. Cada folha é uma `<path>` animada só com CSS. No fim, o conjunto reproduz o emblema original (diferença média de 2 em 255 por pixel).
 
 ## Tecnologias
 
-- Página única em HTML, CSS e JavaScript puro, sem framework e sem etapa de build.
-- Fontes Space Grotesk e JetBrains Mono (Google Fonts).
-- Imagens em WebP e vídeo em MP4 na pasta `assets/`.
-- `robots.txt` e `sitemap.xml` para os buscadores.
+- HTML, CSS e JavaScript puro, sem framework e sem etapa de build.
+- Função serverless da Vercel (Node.js, sem dependências) em `api/orcamento.js` para o formulário.
 - Publicação na Vercel, servindo os arquivos estáticos da raiz do repositório.
 
 ## Estrutura
 
 ```text
 .
-├── index.html          Página do site (estilos, conteúdo e scripts)
-├── assets/             Logos, ícones, vídeo, imagens e capturas do README
-├── robots.txt
-├── sitemap.xml
-└── google577af8b2c034e5db.html   Verificação do Google Search Console
+├── index.html                  Página principal
+├── politica-de-privacidade.html
+├── 404.html
+├── api/orcamento.js            Recebe o formulário e envia por e-mail (Resend)
+├── assets/
+│   ├── brand/                  Logos gerados, favicons, ícones e imagem Open Graph
+│   ├── code/                   Código dos projetos exibido no visualizador (carregado sob demanda)
+│   ├── css/site.css
+│   ├── fonts/                  Saira e IBM Plex Sans (woff2, subconjunto latino)
+│   ├── js/site.js
+│   ├── projetos/               Imagens do portfólio
+│   ├── readme/                 Capturas deste README (não publicadas)
+│   └── video/                  Vídeos de apresentação e de preço
+├── brand/                      Logotipos oficiais (fonte; não publicados)
+├── tools/                      Scripts de marca, servidor local e testes (não publicados)
+├── vercel.json                 Cabeçalhos de segurança, cache e URLs limpas
+├── .vercelignore               O que não vai para a publicação
+├── site.webmanifest, favicon.ico, robots.txt, sitemap.xml
+└── google577af8b2c034e5db.html Verificação do Google Search Console
 ```
 
-O código dos projetos exibido no visualizador fica dentro do `index.html`, em blocos `<script type="text/plain" data-path="...">`.
+## Configuração
+
+### Formulário de orçamento (obrigatório para o envio funcionar)
+
+O formulário envia para `/api/orcamento`, que confere os dados de novo no servidor e encaminha o pedido por e-mail usando o [Resend](https://resend.com). Nenhuma chave fica no navegador.
+
+1. Crie uma conta no Resend com o e-mail que vai receber os pedidos (por exemplo, `cybermota14@gmail.com`) e gere uma chave de API.
+2. Na Vercel, abra o projeto e vá em **Settings > Environment Variables**. Adicione:
+
+| Variável | Obrigatória | Valor |
+|---|---|---|
+| `RESEND_API_KEY` | sim | a chave do Resend |
+| `CONTATO_PARA` | não | destino dos pedidos (padrão: `cybermota14@gmail.com`) |
+| `CONTATO_DE` | não | remetente (padrão: `Site CyberMota <onboarding@resend.dev>`) |
+| `ORIGENS_PERMITIDAS` | não | origens extras aceitas, separadas por vírgula (ex.: um domínio próprio) |
+
+3. Publique de novo (Redeploy) para a variável valer.
+
+Com o remetente padrão `onboarding@resend.dev`, o Resend só entrega para o e-mail dono da conta, o que basta para receber os pedidos. Com um domínio próprio verificado no Resend, use um remetente desse domínio em `CONTATO_DE`.
+
+Sem `RESEND_API_KEY`, a função responde que o envio não está disponível e o site oferece ao visitante enviar o mesmo pedido por e-mail, já preenchido.
+
+Proteções do formulário: validação no navegador e no servidor, conferência de origem, limite de tamanho, campo-armadilha contra robôs, tempo mínimo de preenchimento, limite de 5 envios por IP a cada 10 minutos (por instância; para um limite global, crie uma regra de rate limit no Firewall da Vercel) e e-mail em texto puro.
+
+### WhatsApp
+
+No começo de `assets/js/site.js`, preencha `CONTATO.whatsapp` com o número com DDI e DDD, só dígitos (ex.: `'5511912345678'`). Enquanto estiver vazio, os botões de WhatsApp (contato, rodapé e botão flutuante) ficam ocultos.
+
+### Adicionar um projeto ao portfólio
+
+No `index.html`, na seção `#portfolio`, copie um bloco `<article class="projeto">` e troque a imagem (em `assets/projetos/`, WebP com cerca de 1200 px de largura), o selo, o nome, a descrição, o objetivo, as tecnologias e os links. Selos: `selo-proprio`, `selo-experimental` e `selo-comercial`. Projetos de clientes entram no grupo "Projetos para clientes", no lugar do bloco `.vazio`, sempre com autorização do cliente.
+
+### Regenerar os ativos de marca
+
+Necessário só se os logotipos oficiais em `brand/` mudarem.
+
+```bash
+pip install pillow numpy opencv-python-headless potracer fonttools brotli
+```
+
+```bash
+python3 tools/build_brand.py
+```
+
+O script recria `assets/brand/`, `favicon.ico` e o SVG do louro dentro do `index.html` (entre `<!-- louro:inicio -->` e `<!-- louro:fim -->`). A imagem de compartilhamento precisa das fontes em TTF: defina `FONTES_TTF` com a pasta que contém `saira-800-125.ttf` e `plex-500.ttf`.
 
 ## Executar localmente
-
-Não há dependências para instalar. Clone o repositório e sirva a pasta com qualquer servidor estático:
 
 ```bash
 git clone https://github.com/Udinocraft/Cybermota---Web.git
@@ -133,12 +150,27 @@ cd Cybermota---Web
 ```
 
 ```bash
-python3 -m http.server 8000
+node tools/servidor-local.js
 ```
 
-Depois abra http://localhost:8000 no navegador.
+Abra http://localhost:8000. O servidor local imita a Vercel: URLs limpas, cabeçalhos do `vercel.json`, página 404 e a função `/api/orcamento`. Para testar o formulário sem enviar e-mail de verdade:
 
-Não publique tokens, chaves de API, credenciais ou arquivos `.env` no repositório.
+```bash
+SIMULAR_ENVIO=1 node tools/servidor-local.js
+```
+
+Testes da função do formulário:
+
+```bash
+node --test tools/test-orcamento.js
+```
+
+## Segurança
+
+- Cabeçalhos em `vercel.json`: Content-Security-Policy sem scripts de terceiros, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` e `Cross-Origin-Opener-Policy`.
+- Nenhum script, fonte ou rastreador de terceiros.
+- Segredos só em variáveis de ambiente da Vercel. Não publique tokens, chaves de API, credenciais ou arquivos `.env` no repositório.
+- Sem dependências npm no site nem na função.
 
 ## Uso de inteligência artificial
 
@@ -146,23 +178,9 @@ Ferramentas de inteligência artificial podem ser utilizadas como apoio durante 
 
 A implementação, integração, validação e responsabilidade pelo resultado final permanecem com o desenvolvedor. O uso de IA não substitui testes, revisão de código, acessibilidade, segurança ou manutenção.
 
-## Imagens do projeto
-
-As capturas de tela deste README ficam em `assets/`:
-
-| Arquivo | Conteúdo |
-|---|---|
-| `cybermota-home.png` | Apresentação principal do site |
-| `projects-section.png` | Seção de projetos em destaque |
-| `cracklab-project.png` | Cartão do projeto CrackLab |
-
 ## Status
 
-Projeto publicado e em evolução. Conteúdo, identidade visual, projetos apresentados e funcionalidades podem ser atualizados ao longo do desenvolvimento do Cybermota.
-
-## Autor
-
-Cybermota — https://cybermota-site.vercel.app/
+Projeto publicado e em evolução.
 
 ---
 
@@ -170,35 +188,23 @@ Cybermota — https://cybermota-site.vercel.app/
 
 ## About
 
-Cybermota Website is the official website for Cybermota. It presents the brand, showcases web development services, highlights independent technology projects and provides contact information for prospective clients.
+The official website of CyberMota, a web development, software and application security studio. It presents the services, portfolio, process, pricing formula and a quote request form that delivers requests by e-mail.
 
-## Purpose
+## Highlights
 
-- Establish Cybermota's online presence.
-- Present web design and development services.
-- Showcase practical software and technology projects.
-- Make it easier for visitors to get in touch.
-- Provide a central portfolio for the brand.
+- New visual identity: the triangular emblem (alligator, globe and laurel branches) as the main logo and the round alligator badge as the secondary logo.
+- A one-time laurel animation in the hero: the leaves are vectorised from the official emblem by `tools/build_brand.py` and animated with SVG and CSS. It is skipped when the system asks for reduced motion.
+- Static HTML, CSS and JavaScript with no build step, plus one dependency-free Vercel serverless function (`api/orcamento.js`) that validates the form server-side and sends it through Resend.
+- Security headers (CSP, HSTS and others) in `vercel.json`, self-hosted fonts and no third-party scripts.
 
-## Design and identity
+## Setup
 
-The website follows a dark, minimalist visual style, using black, white, yellow and green. The Cybermota alligator mascot adds a recognisable visual identity to the brand.
+Set `RESEND_API_KEY` in the Vercel project's environment variables for the quote form to deliver e-mails (see the Portuguese section for the optional variables). Set `CONTATO.whatsapp` in `assets/js/site.js` to show the WhatsApp buttons.
 
-## Featured projects
-
-- **Linux Simulator:** an educational Python and Tkinter project that simulates a Linux desktop, including login, a terminal, networking, folders, files, a browser, clock and calendar.
-- **CrackLab:** an educational cybersecurity game with a C back-end and a web interface. Players pick a side, Victim or Attacker, and play four simulated modes: brute force, SQL injection, DoS and social engineering. Passwords are stored with Argon2id, and the game is available in 16 languages. Play it at https://cracklab-two.vercel.app/ ([source code](https://github.com/Udinocraft/CrackLab)).
-
-## Technology and deployment
-
-A single static page written in plain HTML, CSS and JavaScript, with no build step, deployed through Vercel.
+Run locally with `node tools/servidor-local.js` and test the form function with `node --test tools/test-orcamento.js`.
 
 - Live website: https://cybermota-site.vercel.app/
 
-## Artificial intelligence
-
-AI tools may support parts of the development workflow, including brainstorming, coding assistance and review. The developer remains responsible for implementation, testing, security, accessibility and the final result.
-
 <p align="center">
-  <sub>Cybermota — Código limpo, design direto ao ponto.</sub>
+  <sub>CyberMota — Security and Development.</sub>
 </p>
