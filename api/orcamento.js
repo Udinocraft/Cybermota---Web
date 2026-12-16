@@ -212,4 +212,4 @@ module.exports = async function orcamento(req, res) {
 };
 
 // exportado para os testes locais (tools/test-orcamento.js)
-module.exports._interno = { validar, limpar, envios };
+module.exports._interno = { validar, limpar, envios, SERVICOS };

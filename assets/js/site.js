@@ -107,20 +107,30 @@
       }
     };
 
+    // O serviço é um grupo de botões de opção: o aviso de erro vai no grupo
+    // (fieldset) e o foco, na primeira opção. Os demais são campos simples.
+    var grupoServico = document.getElementById('g-servico');
+    function marcado(nome) { return nome === 'servico' ? grupoServico : form.elements[nome]; }
+    function focavel(nome) { return nome === 'servico' ? grupoServico.querySelector('input') : form.elements[nome]; }
+
     function validarCampo(nome) {
-      var campo = form.elements[nome];
-      var msg = regras[nome](campo.value.trim());
+      var el = marcado(nome);
+      var msg = regras[nome](String(form.elements[nome].value || '').trim());
       var erro = document.getElementById('e-' + nome);
-      if (msg) { campo.setAttribute('aria-invalid', 'true'); } else { campo.removeAttribute('aria-invalid'); }
+      if (msg) { el.setAttribute('aria-invalid', 'true'); } else { el.removeAttribute('aria-invalid'); }
       if (erro) erro.textContent = msg;
       return !msg;
     }
 
     Object.keys(regras).forEach(function (nome) {
-      var campo = form.elements[nome];
-      campo.addEventListener('blur', function () { if (campo.value.trim()) validarCampo(nome); });
-      campo.addEventListener('input', function () {
-        if (campo.getAttribute('aria-invalid') === 'true') validarCampo(nome);
+      var el = marcado(nome);
+      if (nome === 'servico') {
+        el.addEventListener('change', function () { validarCampo(nome); });
+        return;
+      }
+      el.addEventListener('blur', function () { if (el.value.trim()) validarCampo(nome); });
+      el.addEventListener('input', function () {
+        if (el.getAttribute('aria-invalid') === 'true') validarCampo(nome);
       });
     });
 
@@ -141,7 +151,7 @@
       var ok = true;
       var primeiroErro = null;
       Object.keys(regras).forEach(function (nome) {
-        if (!validarCampo(nome)) { ok = false; if (!primeiroErro) primeiroErro = form.elements[nome]; }
+        if (!validarCampo(nome)) { ok = false; if (!primeiroErro) primeiroErro = focavel(nome); }
       });
       if (!ok) {
         mostrarStatus('falha', 'Confira os campos destacados antes de enviar.');
@@ -181,7 +191,7 @@
           Object.keys(res.corpo.campos).forEach(function (nome) {
             var erro = document.getElementById('e-' + nome);
             if (erro) erro.textContent = res.corpo.campos[nome];
-            if (form.elements[nome]) form.elements[nome].setAttribute('aria-invalid', 'true');
+            if (marcado(nome)) marcado(nome).setAttribute('aria-invalid', 'true');
           });
           mostrarStatus('falha', 'Confira os campos destacados antes de enviar.');
           return;
