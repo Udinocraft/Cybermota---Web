@@ -82,29 +82,21 @@ function umaLinha(valor) {
   return valor.replace(/\s+/g, ' ');
 }
 
-function contatoValido(v) {
-  if (RX_EMAIL.test(v)) return 'email';
-  const digitos = v.replace(/\D/g, '');
-  if (/^[\d\s()+.-]+$/.test(v) && digitos.length >= 10 && digitos.length <= 13) return 'telefone';
-  return '';
-}
-
 function validar(entrada) {
   const dados = {
     nome: umaLinha(limpar(entrada.nome, 80)),
     empresa: umaLinha(limpar(entrada.empresa, 100)),
-    contato: umaLinha(limpar(entrada.contato, 120)),
+    email: umaLinha(limpar(entrada.email, 120)),
     servico: umaLinha(limpar(entrada.servico, 80)),
     descricao: limpar(entrada.descricao, 3000),
   };
   const campos = {};
   if (dados.nome.length < 2) campos.nome = 'Informe o seu nome.';
-  const tipo = contatoValido(dados.contato);
-  if (!tipo) campos.contato = 'Use um e-mail válido ou um telefone com DDD.';
+  if (!RX_EMAIL.test(dados.email)) campos.email = 'Use um e-mail válido, como voce@empresa.com.br.';
   if (!SERVICOS.has(dados.servico)) campos.servico = 'Escolha um dos serviços da lista.';
   if (dados.descricao.length < 20) campos.descricao = 'Descreva o projeto em pelo menos 20 caracteres.';
   else if ((dados.descricao.match(/https?:\/\//gi) || []).length > 3) campos.descricao = 'Use no máximo 3 links na descrição.';
-  return { dados, campos, tipo };
+  return { dados, campos };
 }
 
 function origemPermitida(req) {
@@ -132,13 +124,13 @@ function excedeuLimite(ip, agora) {
   return false;
 }
 
-async function enviarEmail(d, tipo) {
+async function enviarEmail(d) {
   const texto = [
     'Novo pedido de orçamento pelo site da CyberMota',
     '',
     `Nome: ${d.nome}`,
     `Empresa: ${d.empresa || '-'}`,
-    `Contato: ${d.contato} (${tipo === 'email' ? 'e-mail' : 'telefone/WhatsApp'})`,
+    `E-mail: ${d.email}`,
     `Serviço: ${d.servico}`,
     '',
     'Descrição do projeto:',
@@ -150,8 +142,8 @@ async function enviarEmail(d, tipo) {
     to: [process.env.CONTATO_PARA || 'cybermota14@gmail.com'],
     subject: `Orçamento: ${d.servico} (${d.nome})`.slice(0, 150),
     text: texto,
+    reply_to: d.email, // "Responder" no seu e-mail já vai direto para o visitante
   };
-  if (tipo === 'email') corpo.reply_to = d.contato;
 
   const resposta = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -199,7 +191,7 @@ module.exports = async function orcamento(req, res) {
     return responder(res, 429, { ok: false, erro: 'limite' }, { 'Retry-After': String(JANELA_MS / 1000) });
   }
 
-  const { dados, campos, tipo } = validar(entrada);
+  const { dados, campos } = validar(entrada);
   if (Object.keys(campos).length) {
     return responder(res, 400, { ok: false, erro: 'validacao', campos });
   }
@@ -210,7 +202,7 @@ module.exports = async function orcamento(req, res) {
   }
 
   try {
-    await enviarEmail(dados, tipo);
+    await enviarEmail(dados);
     return responder(res, 200, { ok: true });
   } catch (e) {
     // registra só o motivo técnico, nunca os dados pessoais do pedido
@@ -220,4 +212,4 @@ module.exports = async function orcamento(req, res) {
 };
 
 // exportado para os testes locais (tools/test-orcamento.js)
-module.exports._interno = { validar, contatoValido, limpar, envios };
+module.exports._interno = { validar, limpar, envios };

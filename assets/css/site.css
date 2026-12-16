@@ -490,15 +490,15 @@ a.projeto-midia:hover img { transform: scale(1.025); }
   .rodape-marca { grid-column: 1 / -1; }
 }
 
-/* ---------- WhatsApp flutuante ---------- */
-.zap {
+/* ---------- botão flutuante de e-mail (fica dentro do rodapé no HTML) ---------- */
+.rodape .flutuante {
   position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 35;
   width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
   background: var(--verde); color: var(--preto); box-shadow: 0 8px 26px rgba(0, 0, 0, .55);
   transition: transform .2s var(--seta), background-color .2s;
 }
-.zap svg { width: 30px; height: 30px; }
-.zap:hover { background: var(--amarelo); transform: translateY(-2px); }
+.rodape .flutuante svg { width: 28px; height: 28px; }
+.rodape .flutuante:hover { background: var(--amarelo); color: var(--preto); transform: translateY(-2px); }
 
 /* ---------- visualizador de código ---------- */
 .visor { position: fixed; inset: 0; z-index: 60; display: none; padding: max(12px, env(safe-area-inset-top, 0px)) 12px max(12px, env(safe-area-inset-bottom, 0px)); background: rgba(0, 0, 0, .84); }

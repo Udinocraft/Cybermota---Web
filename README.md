@@ -28,7 +28,7 @@ Site institucional e comercial da CyberMota. Apresenta os serviços, o portfóli
 5. **Segurança e confiabilidade** — as práticas adotadas e como o próprio site as aplica.
 6. **Por que a CyberMota** — diferenciais e o vídeo de apresentação.
 7. **Perguntas frequentes** — inclui a fórmula de preço `P = (H × V) + R + M` e o vídeo que a explica.
-8. **Solicite um orçamento** — formulário com validação e proteção contra spam, e-mail, Instagram e WhatsApp.
+8. **Solicite um orçamento** — formulário com validação e proteção contra spam, mais os links de e-mail e Instagram. O contato é feito por e-mail: o formulário pede o e-mail do visitante, e um botão flutuante abre um e-mail para a CyberMota.
 9. **Rodapé** — marca, navegação, contato, redes sociais, política de privacidade e direitos autorais.
 
 Também há `politica-de-privacidade.html` (LGPD) e `404.html`.
@@ -117,9 +117,9 @@ Sem `RESEND_API_KEY`, a função responde que o envio não está disponível e o
 
 Proteções do formulário: validação no navegador e no servidor, conferência de origem, limite de tamanho, campo-armadilha contra robôs, tempo mínimo de preenchimento, limite de 5 envios por IP a cada 10 minutos (por instância; para um limite global, crie uma regra de rate limit no Firewall da Vercel) e e-mail em texto puro.
 
-### WhatsApp
+### E-mail de contato
 
-No começo de `assets/js/site.js`, preencha `CONTATO.whatsapp` com o número com DDI e DDD, só dígitos (ex.: `'5511912345678'`). Enquanto estiver vazio, os botões de WhatsApp (contato, rodapé e botão flutuante) ficam ocultos.
+O site usa `cybermota14@gmail.com` em quatro lugares: nos links `mailto:` do `index.html` (canais de contato, rodapé e botão flutuante), na constante `EMAIL_CYBERMOTA` de `assets/js/site.js` (link de reserva quando o envio falha), no destino padrão de `api/orcamento.js` (ou na variável `CONTATO_PARA`) e na política de privacidade. Para trocar o e-mail, atualize todos.
 
 ### Adicionar um projeto ao portfólio
 
@@ -199,7 +199,7 @@ The official website of CyberMota, a web development, software and application s
 
 ## Setup
 
-Set `RESEND_API_KEY` in the Vercel project's environment variables for the quote form to deliver e-mails (see the Portuguese section for the optional variables). Set `CONTATO.whatsapp` in `assets/js/site.js` to show the WhatsApp buttons.
+Set `RESEND_API_KEY` in the Vercel project's environment variables for the quote form to deliver e-mails (see the Portuguese section for the optional variables). Contact is by e-mail only: the form asks for the visitor's e-mail and sets it as reply-to.
 
 Run locally with `node tools/servidor-local.js` and test the form function with `node --test tools/test-orcamento.js`.
 

@@ -16,7 +16,7 @@ const { envios } = orcamento._interno;
 const VALIDO = {
   nome: 'Maria Teste',
   empresa: 'Loja da Maria',
-  contato: 'maria@exemplo.com.br',
+  email: 'maria@exemplo.com.br',
   servico: 'Landing page',
   descricao: 'Preciso de uma landing page para o lançamento de um curso.',
   site: '',
@@ -78,9 +78,9 @@ test('campo-armadilha e envio rápido demais fingem sucesso sem enviar', async (
 });
 
 test('valida os campos e devolve mensagens por campo', async () => {
-  const r = await chamar({ corpo: { ...VALIDO, nome: 'A', contato: 'abc', servico: 'Hackear', descricao: 'curta' } });
+  const r = await chamar({ corpo: { ...VALIDO, nome: 'A', email: 'abc', servico: 'Hackear', descricao: 'curta' } });
   assert.equal(r.status, 400);
-  assert.deepEqual(Object.keys(r.corpo.campos).sort(), ['contato', 'descricao', 'nome', 'servico']);
+  assert.deepEqual(Object.keys(r.corpo.campos).sort(), ['descricao', 'email', 'nome', 'servico']);
 });
 
 test('limita links na descrição', async () => {
@@ -89,11 +89,12 @@ test('limita links na descrição', async () => {
   assert.ok(r.corpo.campos.descricao);
 });
 
-test('aceita telefone com DDD', async () => {
+test('aceita só e-mail como contato (telefone é recusado)', async () => {
   await comFetchFalso(200, async (chamadas) => {
-    const r = await chamar({ corpo: { ...VALIDO, contato: '(11) 91234-5678' } });
-    assert.equal(r.status, 200);
-    assert.equal(JSON.parse(chamadas[0].op.body).reply_to, undefined);
+    const r = await chamar({ corpo: { ...VALIDO, email: '(11) 91234-5678' } });
+    assert.equal(r.status, 400);
+    assert.ok(r.corpo.campos.email);
+    assert.equal(chamadas.length, 0);
   });
 });
 
@@ -105,7 +106,8 @@ test('envia e-mail em texto puro com reply_to e sem caracteres de controle', asy
     assert.equal(chamadas[0].url, 'https://api.resend.com/emails');
     assert.equal(chamadas[0].op.headers.Authorization, 'Bearer teste');
     const enviado = JSON.parse(chamadas[0].op.body);
-    assert.equal(enviado.reply_to, VALIDO.contato);
+    assert.equal(enviado.reply_to, VALIDO.email);
+    assert.ok(enviado.text.includes('E-mail: maria@exemplo.com.br'));
     assert.equal(enviado.html, undefined);
     assert.ok(enviado.text.includes('Nome: Maria <b>Teste</b>'));
     assert.ok(!/[\u0000\u202E]/.test(enviado.text));

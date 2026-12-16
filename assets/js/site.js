@@ -1,21 +1,12 @@
 /* CyberMota — comportamento do site.
    Sem dependências. O site funciona sem JavaScript; este arquivo adiciona
    menu móvel, realce da seção atual, revelação ao rolar, envio do formulário
-   com validação, botões de WhatsApp e o visualizador de código. */
+   com validação e o visualizador de código. */
 (function () {
   'use strict';
 
-  /* ---------------------------------------------------------------------
-     Configuração de contato
-     WhatsApp: número com DDI e DDD, só dígitos (ex.: '5511912345678').
-     Enquanto estiver vazio, todos os botões de WhatsApp ficam ocultos, para
-     não existir botão que não leva a lugar nenhum.
-     --------------------------------------------------------------------- */
-  var CONTATO = {
-    whatsapp: '',
-    mensagemWhatsapp: 'Olá, CyberMota! Vim pelo site e gostaria de um orçamento.',
-    email: 'cybermota14@gmail.com'
-  };
+  /* E-mail da CyberMota, usado no link de reserva quando o envio falha. */
+  var EMAIL_CYBERMOTA = 'cybermota14@gmail.com';
 
   var movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -23,17 +14,6 @@
   document.querySelectorAll('[data-ano]').forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
   });
-
-  /* ---------- WhatsApp ---------- */
-  (function () {
-    var numero = String(CONTATO.whatsapp || '').replace(/\D/g, '');
-    if (numero.length < 12) return;
-    var url = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(CONTATO.mensagemWhatsapp);
-    document.querySelectorAll('[data-whatsapp-link]').forEach(function (a) { a.href = url; });
-    document.querySelectorAll('[data-whatsapp]').forEach(function (el) { el.hidden = false; });
-    var visivel = numero.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3');
-    document.querySelectorAll('[data-whatsapp-numero]').forEach(function (el) { el.textContent = visivel; });
-  })();
 
   /* ---------- navegação ---------- */
   var topo = document.getElementById('topo');
@@ -114,17 +94,11 @@
     var abertoEm = Date.now();
     var RX_EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 
-    function contatoValido(v) {
-      if (RX_EMAIL.test(v)) return true;
-      var digitos = v.replace(/\D/g, '');
-      return /^[\d\s()+.-]+$/.test(v) && digitos.length >= 10 && digitos.length <= 13;
-    }
-
     var regras = {
       nome: function (v) { return v.length < 2 ? 'Informe o seu nome.' : ''; },
-      contato: function (v) {
-        if (!v) return 'Informe um e-mail ou número de WhatsApp para a resposta.';
-        return contatoValido(v) ? '' : 'Use um e-mail válido ou um telefone com DDD.';
+      email: function (v) {
+        if (!v) return 'Informe o e-mail para receber a resposta.';
+        return RX_EMAIL.test(v) ? '' : 'Use um e-mail válido, como voce@empresa.com.br.';
       },
       servico: function (v) { return v ? '' : 'Escolha o serviço que mais se aproxima do que você precisa.'; },
       descricao: function (v) {
@@ -156,9 +130,9 @@
     }
 
     function linkEmail(dados) {
-      var corpo = 'Nome: ' + dados.nome + '\nEmpresa: ' + (dados.empresa || '-') + '\nContato: ' + dados.contato +
+      var corpo = 'Nome: ' + dados.nome + '\nEmpresa: ' + (dados.empresa || '-') + '\nE-mail: ' + dados.email +
         '\nServiço: ' + dados.servico + '\n\n' + dados.descricao;
-      return 'mailto:' + CONTATO.email + '?subject=' + encodeURIComponent('Orçamento: ' + dados.servico) +
+      return 'mailto:' + EMAIL_CYBERMOTA + '?subject=' + encodeURIComponent('Orçamento: ' + dados.servico) +
         '&body=' + encodeURIComponent(corpo);
     }
 
@@ -178,7 +152,7 @@
       var dados = {
         nome: form.elements.nome.value.trim(),
         empresa: form.elements.empresa.value.trim(),
-        contato: form.elements.contato.value.trim(),
+        email: form.elements.email.value.trim(),
         servico: form.elements.servico.value,
         descricao: form.elements.descricao.value.trim(),
         site: form.elements.site.value,
@@ -200,7 +174,7 @@
         if (res.status === 200 && res.corpo.ok) {
           form.reset();
           abertoEm = Date.now();
-          mostrarStatus('ok', '<strong>Pedido enviado.</strong> A CyberMota vai responder pelo contato que você informou.');
+          mostrarStatus('ok', '<strong>Pedido enviado.</strong> A CyberMota vai responder no e-mail que você informou.');
           return;
         }
         if (res.status === 400 && res.corpo.campos) {
