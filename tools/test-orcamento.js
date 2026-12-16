@@ -11,7 +11,8 @@ const { Readable } = require('node:stream');
 const path = require('node:path');
 
 const orcamento = require(path.join(__dirname, '..', 'api', 'orcamento.js'));
-const { envios } = orcamento._interno;
+const { envios, SERVICOS } = orcamento._interno;
+const fs = require('node:fs');
 
 const VALIDO = {
   nome: 'Maria Teste',
@@ -134,4 +135,13 @@ test('limita a 5 envios por IP em 10 minutos', async () => {
     assert.equal(r.status, 429);
     assert.ok(r.headers['retry-after']);
   });
+});
+
+test('o formulário usa opções clicáveis (sem lista suspensa) iguais às aceitas pelo servidor', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const form = html.slice(html.indexOf('<form'), html.indexOf('</form>')).replace(/<!--[\s\S]*?-->/g, '');
+  // a lista suspensa nativa trava em alguns sistemas (Firefox no Linux com escala de fonte)
+  assert.ok(!/<select\b/i.test(form), 'o formulário não deve ter <select>');
+  const valores = [...form.matchAll(/<input[^>]*name="servico"[^>]*value="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(valores, [...SERVICOS]);
 });
