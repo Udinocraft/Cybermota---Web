@@ -14,6 +14,9 @@
  *   ORIGENS_PERMITIDAS (opcional)  lista separada por vírgulas de origens extras aceitas,
  *                                  ex.: "https://cybermota.com.br"
  *
+ * Sem JavaScript, o navegador manda o formulário "cru": a função responde com
+ * uma página do site e um link de e-mail já preenchido, sem enviar nada.
+ *
  * Proteções: só POST com JSON, conferência de origem, limite de tamanho,
  * campo-armadilha, tempo mínimo de preenchimento, limite de envios por IP,
  * validação e limpeza de todos os campos e e-mail em texto puro (sem HTML).
@@ -80,6 +83,68 @@ function limpar(valor, max) {
 
 function umaLinha(valor) {
   return valor.replace(/\s+/g, ' ');
+}
+
+// ---------- envio sem JavaScript ----------
+// Se o JavaScript do site não rodar (desativado, bloqueado por extensão ou uma
+// cópia antiga presa no cache), o navegador envia o formulário direto, como
+// application/x-www-form-urlencoded. Nesse caso nada é enviado, porque faltam as
+// checagens contra robôs feitas pelo JavaScript. A pessoa recebe uma página do
+// site com o pedido já preenchido num link de e-mail, para não perder o que digitou.
+const EMAIL_PUBLICO = 'cybermota14@gmail.com';
+
+function escaparHtml(texto) {
+  return String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+async function lerFormulario(req) {
+  // na Vercel o corpo do formulário já chega convertido em objeto
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) return req.body;
+  try { return Object.fromEntries(new URLSearchParams(await lerCorpo(req))); } catch (e) { return {}; }
+}
+
+function paginaSemJavascript(res, entrada) {
+  const d = {
+    nome: umaLinha(limpar(entrada.nome, 80)),
+    empresa: umaLinha(limpar(entrada.empresa, 100)),
+    email: umaLinha(limpar(entrada.email, 120)),
+    servico: umaLinha(limpar(entrada.servico, 80)),
+    descricao: limpar(entrada.descricao, 1500), // links mailto muito longos falham em alguns programas
+  };
+  const texto = `Nome: ${d.nome}\nEmpresa: ${d.empresa || '-'}\nE-mail: ${d.email}\nServiço: ${d.servico}\n\n${d.descricao}`;
+  const mailto = `mailto:${EMAIL_PUBLICO}?subject=${encodeURIComponent('Orçamento: ' + (d.servico || 'site'))}` +
+    `&body=${encodeURIComponent(texto)}`;
+  const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedido ainda não enviado | CyberMota</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="/assets/css/site.css?v=2">
+</head>
+<body>
+<main class="pagina erro-404">
+  <div class="wrap">
+    <img src="/assets/brand/circulo-512.webp" width="512" height="512" alt="O jacaré da CyberMota de chapéu amarelo">
+    <h1>Seu pedido ainda não foi enviado</h1>
+    <p>O formulário precisa do JavaScript do navegador, que está desativado ou não carregou. Mande o mesmo pedido por e-mail, já preenchido, ou volte ao formulário e atualize a página.</p>
+    <div class="acoes">
+      <a class="btn btn-p" href="${escaparHtml(mailto)}">Enviar por e-mail</a>
+      <a class="btn btn-s" href="/#contato">Voltar ao formulário</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>
+`;
+  res.statusCode = 415;
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.end(html);
 }
 
 function validar(entrada) {
@@ -161,7 +226,11 @@ module.exports = async function orcamento(req, res) {
   if (req.method !== 'POST') {
     return responder(res, 405, { ok: false, erro: 'metodo' }, { Allow: 'POST' });
   }
-  if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
+  const tipoConteudo = String(req.headers['content-type'] || '').toLowerCase();
+  if (tipoConteudo.startsWith('application/x-www-form-urlencoded')) {
+    return paginaSemJavascript(res, await lerFormulario(req));
+  }
+  if (!tipoConteudo.startsWith('application/json')) {
     return responder(res, 415, { ok: false, erro: 'formato' });
   }
   if (!origemPermitida(req)) {

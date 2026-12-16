@@ -49,6 +49,8 @@ function padraoParaRegex(fonte) {
 }
 
 function aplicarCabecalhos(url, res) {
+  // padrão da Vercel para arquivos estáticos; as regras do vercel.json podem trocar
+  res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
   for (const regra of config.headers || []) {
     if (padraoParaRegex(regra.source).test(url)) {
       for (const h of regra.headers) res.setHeader(h.key, h.value);

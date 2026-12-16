@@ -117,6 +117,12 @@ Sem `RESEND_API_KEY`, a função responde que o envio não está disponível e o
 
 Proteções do formulário: validação no navegador e no servidor, conferência de origem, limite de tamanho, campo-armadilha contra robôs, tempo mínimo de preenchimento, limite de 5 envios por IP a cada 10 minutos (por instância; para um limite global, crie uma regra de rate limit no Firewall da Vercel) e e-mail em texto puro.
 
+Sem JavaScript (desativado ou bloqueado por extensão), o navegador envia o formulário direto. A função não envia nada nesse caso, porque faltam as checagens contra robôs, e responde com uma página do site que traz o pedido já preenchido num link de e-mail.
+
+### Cache e versão do CSS e do JavaScript
+
+O HTML, o CSS, o JavaScript e os arquivos de `assets/code/` são sempre conferidos com o servidor (`max-age=0, must-revalidate`): se nada mudou, o navegador recebe só um "304", sem baixar de novo. Assim o HTML novo nunca roda com um JavaScript antigo guardado no navegador. As páginas pedem `site.css?v=2` e `site.js?v=2`; o número só precisa mudar se um dia o cache desses arquivos voltar a ser longo. Fontes ficam em cache por 1 ano e imagens e vídeos por 1 dia: para trocar uma imagem na hora, use um nome de arquivo novo.
+
 ### E-mail de contato
 
 O site usa `cybermota14@gmail.com` em quatro lugares: nos links `mailto:` do `index.html` (canais de contato, rodapé e botão flutuante), na constante `EMAIL_CYBERMOTA` de `assets/js/site.js` (link de reserva quando o envio falha), no destino padrão de `api/orcamento.js` (ou na variável `CONTATO_PARA`) e na política de privacidade. Para trocar o e-mail, atualize todos.
