@@ -249,13 +249,13 @@
 
       <article class="projeto revela" id="cracklab" aria-labelledby="p-cracklab">
         <a class="projeto-midia" href="https://cracklab-two.vercel.app/" target="_blank" rel="noopener">
-          <img src="/assets/projetos/cracklab-web.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Tela inicial do CrackLab: o jogador escolhe entre jogar como Vítima ou como Invasor, com o placar em cabo de guerra no topo">
+          <img src="/assets/projetos/cracklab-web.webp?v=2" width="1200" height="750" loading="lazy" decoding="async" alt="Tela inicial do CrackLab: o jogador escolhe entre os lados Vítima, Invasor e Administrador, com o placar em cabo de guerra no topo">
           <span class="sr">(abre o CrackLab em uma nova aba)</span>
         </a>
         <div class="projeto-corpo">
           <div class="selos"><span class="selo selo-proprio">Projeto próprio</span><span class="selo selo-proprio">Versão 3.0 publicada</span></div>
           <h4 id="p-cracklab">CrackLab</h4>
-          <p>Jogo educativo de cibersegurança com back-end em C e interface web. Você escolhe um lado, Vítima ou Invasor, e joga quatro modos: força bruta, SQL injection, DoS e engenharia social. Todo ataque é simulado: nada sai do jogo.</p>
+          <p>Jogo educativo de cibersegurança com back-end em C e interface web. Como Vítima ou Invasor, você joga quatro modos: força bruta, SQL injection, DoS e engenharia social. Como Administrador, monta o confronto e assiste bot contra bot. Todo ataque é simulado: nada sai do jogo.</p>
           <dl class="ficha">
             <div><dt>Objetivo</dt><dd>Mostrar como ataques comuns funcionam e como se defender deles, sem tocar em nenhum sistema real.</dd></div>
             <div><dt>Tecnologias</dt><dd><ul class="techs"><li>C11</li><li>Servidor HTTP próprio</li><li>API JSON</li><li>Argon2id</li><li>HTML, CSS e JS</li><li>16 idiomas + RTL</li><li>CMake</li><li>Docker</li><li>Vercel + Render</li></ul></dd></div>
@@ -269,12 +269,14 @@
             <summary>Detalhes técnicos</summary>
             <ul>
               <li><b>Vítima x Invasor.</b> Quatro modos em cada lado e um placar em cabo de guerra, com vitórias, derrotas, sequências e últimas partidas.</li>
+              <li><b>Administrador (novo).</b> Você escolhe o tipo de site, uma entre nove linguagens e até dois ataques, e pode apostar em quem vence. A linguagem muda o orçamento e o custo das defesas, e o servidor joga a partida inteira entre os dois bots.</li>
               <li><b>Força bruta com Argon2id.</b> Senha guardada com Argon2id e salt aleatório de 16 bytes. O painel “E se fosse outro hash?” mostra a mesma senha caindo bem mais rápido com SHA-256 sem salt.</li>
               <li><b>SQL injection.</b> A Vítima compra defesas (consultas parametrizadas, privilégio mínimo, WAF); o Invasor testa técnicas contra defesas escondidas.</li>
               <li><b>DoS.</b> Cinco ondas de tráfego simulado: a Vítima escolhe CDN, cache e limite de requisições para manter a disponibilidade em 75% ou mais.</li>
-              <li><b>Engenharia social.</b> Um celular recebe mensagens de família, amigos e suporte, e um deles é impostor. Do outro lado, você tenta obter um código sem levantar suspeita.</li>
+              <li><b>Engenharia social.</b> Um celular recebe mensagens de família, amigos e suporte, e um deles é impostor. Do outro lado, você tenta obter um código sem levantar suspeita. Cada opção de mensagem recebe a própria resposta.</li>
               <li><b>Servidor HTTP em C.</b> Sockets POSIX, uma thread por conexão e API JSON. As regras e os segredos de cada partida ficam no servidor.</li>
               <li><b>Segurança do próprio jogo.</b> Confere o cabeçalho <code>Host</code> contra DNS rebinding, exige JSON nos POSTs, recusa caminhos com <code>..</code>, envia CSP e monta o texto com <code>textContent</code>.</li>
+              <li><b>Testes da API.</b> Testes em Python sobem o servidor e conferem o modo Administrador e todos os caminhos da engenharia social.</li>
               <li><b>Publicado na nuvem.</b> Interface na Vercel e servidor em C no Render, em Docker. No plano gratuito, a primeira visita pode levar cerca de um minuto para o servidor acordar.</li>
             </ul>
           </details>
@@ -320,13 +322,13 @@
 
       <article class="projeto revela" id="webatlas" aria-labelledby="p-webatlas">
         <a class="projeto-midia" href="https://github.com/Udinocraft/WebAtlas" target="_blank" rel="noopener">
-          <img src="/assets/projetos/webatlas-mapa.webp" width="1200" height="824" loading="lazy" decoding="async" alt="Mapa completo do WebAtlas versão 1.3, com os 81 sites da Surface Web e os 43 da Dark Web organizados por categoria">
+          <img src="/assets/projetos/webatlas-mapa.webp?v=2" width="1200" height="750" loading="lazy" decoding="async" alt="Mapa completo do WebAtlas versão 1.4, com os símbolos dos 81 sites da Surface Web e dos 43 da Dark Web organizados por categoria">
           <span class="sr">(abre o repositório do WebAtlas em uma nova aba)</span>
         </a>
         <div class="projeto-corpo">
-          <div class="selos"><span class="selo selo-experimental">Projeto experimental</span><span class="selo selo-experimental">Em desenvolvimento, v1.3</span></div>
+          <div class="selos"><span class="selo selo-experimental">Projeto experimental</span><span class="selo selo-experimental">Em desenvolvimento, v1.4</span></div>
           <h4 id="p-webatlas">WebAtlas</h4>
-          <p>Pesquisa independente em cibersegurança que documenta e mapeia serviços da Surface Web e da Dark Web: finalidade, categoria, país associado e riscos. São 124 sites documentados em 20 categorias, com relatórios, avaliações de risco e mapas versionados. Nenhum endereço .onion é registrado.</p>
+          <p>Pesquisa independente em cibersegurança que documenta e mapeia serviços da Surface Web e da Dark Web: finalidade, categoria, país associado e riscos. São 124 sites documentados em 20 categorias e 16 países, com relatórios, avaliações de risco e mapas versionados. A versão 1.4 traz documentação própria para cada site da Surface Web e mapas com os símbolos oficiais deles. Nenhum endereço .onion é registrado.</p>
           <dl class="ficha">
             <div><dt>Objetivo</dt><dd>Produzir uma documentação organizada e educativa sobre diferentes ambientes da internet, com foco em segurança, responsabilidade e qualidade das evidências.</dd></div>
             <div><dt>Tecnologias e ferramentas</dt><dd><ul class="techs"><li>Markdown</li><li>Mermaid</li><li>Tor Browser</li><li>Mullvad VPN</li><li>Mapas físicos e digitais</li><li>PT-BR e EN-GB</li></ul></dd></div>
