@@ -269,14 +269,15 @@
             <summary>Detalhes técnicos</summary>
             <ul>
               <li><b>Vítima x Invasor.</b> Quatro modos em cada lado e um placar em cabo de guerra, com vitórias, derrotas, sequências e últimas partidas.</li>
-              <li><b>Administrador (novo).</b> Você escolhe o tipo de site, uma entre nove linguagens e até dois ataques, e pode apostar em quem vence. A linguagem muda o orçamento e o custo das defesas, e o servidor joga a partida inteira entre os dois bots.</li>
-              <li><b>Força bruta com Argon2id.</b> Senha guardada com Argon2id e salt aleatório de 16 bytes. O painel “E se fosse outro hash?” mostra a mesma senha caindo bem mais rápido com SHA-256 sem salt.</li>
+              <li><b>Administrador.</b> Você escolhe o tipo de site, uma entre nove linguagens e até dois ataques, e pode apostar em quem vence. A linguagem muda o orçamento e o custo das defesas, e o servidor joga a partida inteira entre os dois bots.</li>
+              <li><b>Força bruta com Argon2id.</b> Senha guardada com Argon2id e salt aleatório de 16 bytes. A análise reconhece senhas comuns, mesmo disfarçadas (<code>P@ssw0rd123!</code>), e avalia senhas em qualquer alfabeto. O painel “E se fosse outro hash?” mostra a mesma senha caindo bem mais rápido com SHA-256 sem salt.</li>
               <li><b>SQL injection.</b> A Vítima compra defesas (consultas parametrizadas, privilégio mínimo, WAF); o Invasor testa técnicas contra defesas escondidas.</li>
               <li><b>DoS.</b> Cinco ondas de tráfego simulado: a Vítima escolhe CDN, cache e limite de requisições para manter a disponibilidade em 75% ou mais.</li>
-              <li><b>Engenharia social.</b> Um celular recebe mensagens de família, amigos e suporte, e um deles é impostor. Do outro lado, você tenta obter um código sem levantar suspeita. Cada opção de mensagem recebe a própria resposta.</li>
-              <li><b>Servidor HTTP em C.</b> Sockets POSIX, uma thread por conexão e API JSON. As regras e os segredos de cada partida ficam no servidor.</li>
-              <li><b>Segurança do próprio jogo.</b> Confere o cabeçalho <code>Host</code> contra DNS rebinding, exige JSON nos POSTs, recusa caminhos com <code>..</code>, envia CSP e monta o texto com <code>textContent</code>.</li>
-              <li><b>Testes da API.</b> Testes em Python sobem o servidor e conferem o modo Administrador e todos os caminhos da engenharia social.</li>
+              <li><b>Engenharia social.</b> Um celular recebe mensagens de família, amigos e suporte, e um deles é impostor. Do outro lado, você tenta obter um código sem levantar suspeita. Cada opção de mensagem recebe a própria resposta, e a API não entrega quem é o impostor antes da hora.</li>
+              <li><b>Servidor HTTP em C.</b> Sockets POSIX, uma thread por conexão e API JSON. Prazos totais para receber e enviar impedem que clientes lentos prendam o servidor. As regras e os segredos de cada partida ficam no servidor.</li>
+              <li><b>Segurança do próprio jogo.</b> Confere o cabeçalho <code>Host</code> contra DNS rebinding, exige JSON nos POSTs, recusa caminhos com <code>..</code>, envia CSP, monta o texto com <code>textContent</code> e apaga da memória a senha digitada depois do uso.</li>
+              <li><b>Auditoria do servidor (novo).</b> 16 problemas levantados com o Ghidra, mais quatro achados no caminho, foram reproduzidos, corrigidos e medidos de novo. O <a href="https://github.com/Udinocraft/CrackLab/blob/main/Documentation/Portuguese-BR/Auditoria.md" target="_blank" rel="noopener">relatório da auditoria<span class="sr"> do CrackLab no GitHub (abre em nova aba)</span></a> é público.</li>
+              <li><b>54 testes automáticos.</b> Em Python e em C, conferem as regras, a API, o servidor HTTP e os textos, inclusive com falhas simuladas de memória e de sorteio.</li>
               <li><b>Publicado na nuvem.</b> Interface na Vercel e servidor em C no Render, em Docker. No plano gratuito, a primeira visita pode levar cerca de um minuto para o servidor acordar.</li>
             </ul>
           </details>
@@ -285,15 +286,15 @@
 
       <article class="projeto revela" id="simulador-linux" aria-labelledby="p-simulador">
         <div class="projeto-midia">
-          <img src="/assets/projetos/simulador-linux.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Área de trabalho do Simulador Linux: relógio no topo, ícones de Pastas, Navegador, Terminal e Calendário, e o terminal aberto com os comandos mkdir, touch, ls e ifconfig">
+          <img src="/assets/projetos/simulador-linux.webp?v=2" width="1100" height="700" loading="lazy" decoding="async" alt="Simulador Linux com o Navegador aberto no jogo da cobrinha: o tabuleiro à esquerda e, à direita, a loja de skins com os preços em reais e o saldo do banco. Ao fundo, a área de trabalho com os ícones e a engrenagem de configurações">
         </div>
         <div class="projeto-corpo">
           <div class="selos"><span class="selo selo-proprio">Projeto próprio</span><span class="selo selo-proprio">Educacional</span></div>
           <h4 id="p-simulador">Simulador Linux</h4>
-          <p>Um sistema operacional Linux simulado com interface gráfica: login com senha forte gerada, área de trabalho, terminal, rede, pastas, arquivos, navegador, relógio, calendário e cinco jogos, tudo em Python, usando só a biblioteca padrão.</p>
+          <p>Um sistema operacional Linux simulado com interface gráfica: login com senha forte gerada, área de trabalho, terminal, rede, pastas, arquivos, navegador, banco, relógio, calendário e seis jogos. A interface está em sete idiomas. Tudo em Python, usando só a biblioteca padrão.</p>
           <dl class="ficha">
             <div><dt>Objetivo</dt><dd>Praticar orientação a objetos, threads e interfaces gráficas construindo um sistema completo e modular.</dd></div>
-            <div><dt>Tecnologias</dt><dd><ul class="techs"><li>Python 3</li><li>Tkinter</li><li>Orientação a objetos</li><li>Threads</li><li>Canvas</li><li>Arquitetura modular</li></ul></dd></div>
+            <div><dt>Tecnologias</dt><dd><ul class="techs"><li>Python 3</li><li>Tkinter</li><li>Orientação a objetos</li><li>Threads</li><li>Canvas</li><li>7 idiomas</li><li>Arquitetura modular</li></ul></dd></div>
           </dl>
           <div class="acoes">
             <button class="btn btn-p" type="button" data-codigo="linux"><svg aria-hidden="true"><use href="#i-codigo"/></svg>Ver código</button>
@@ -303,7 +304,10 @@
             <summary>Detalhes técnicos</summary>
             <ul>
               <li><b>Login e segurança.</b> A senha é gerada com <code>secrets</code> e exige 12 ou mais caracteres com maiúsculas, minúsculas, dígitos e símbolos. Após 5 tentativas erradas, a tela fica vermelha e o programa fecha.</li>
-              <li><b>Área de trabalho.</b> Degradê desenhado no <code>Canvas</code>, ícones vetoriais feitos com primitivas e relógio com fusos de Brasília, Paris, Pequim, Tóquio, Moscou e Washington.</li>
+              <li><b>Área de trabalho.</b> Degradê desenhado no <code>Canvas</code>, ícones vetoriais feitos com primitivas e relógio com oito fusos: Brasília, Paris, Pequim, Tóquio, Moscou, Washington, Berlim e Londres.</li>
+              <li><b>Sete idiomas (novo).</b> A engrenagem troca o idioma na hora: português, inglês americano e britânico, mandarim, japonês, russo e alemão. Mudam também o formato das datas, a moeda e a conta do banco.</li>
+              <li><b>Banco (novo).</b> Saldo e extrato em uma conta por país, que começa com o salário mínimo local. Os valores são inteiros em centavos, sem erros de arredondamento.</li>
+              <li><b>Jogo da cobrinha (novo).</b> A velocidade sobe com a pontuação, e as oito skins da loja, uma delas grátis, são pagas com o saldo do banco. Os preços acompanham o salário mínimo de cada país.</li>
               <li><b>Janelas.</b> Cada app herda de <code>JanelaApp</code>; o <code>SistemaOperacional</code> controla as instâncias abertas e trata erros ao abrir um app.</li>
               <li><b>Terminal.</b> Cores ANSI, histórico, <code>Tab</code> para completar e Ctrl+C. Os comandos rodam em uma thread e a saída volta para a interface por uma fila.</li>
               <li><b>Rede com pynmap.</b> Scanner de portas TCP com saída no estilo do nmap, para usar apenas em sistemas próprios ou com autorização.</li>
